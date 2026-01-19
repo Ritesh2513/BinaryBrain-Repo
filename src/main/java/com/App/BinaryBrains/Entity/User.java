@@ -17,12 +17,12 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
-    @Email @NotNull @Column(unique = true, nullable = false)
+    @Email  @Column(unique = true)
     private String email;
 
-    @NotNull @Column(unique = true, nullable = false)
+    @Column(unique = true)
     private String phone;
 
     private String qualification;

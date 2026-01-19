@@ -38,7 +38,7 @@ public class EnrollmentService {
       Enrollment enrollment= new Enrollment();
       enrollment.setUser(user);
       enrollment.setCourse(course);
-      enrollment.setStatus(EnrollmentStatus.ENTOLLED);
+      enrollment.setStatus(EnrollmentStatus.ENROLLED);
       enrollment.setEnrollmentDate(LocalDateTime.now());
 
       return enrollment;

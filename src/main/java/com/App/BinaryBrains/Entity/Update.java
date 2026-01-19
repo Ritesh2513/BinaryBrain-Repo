@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.springframework.resilience.annotation.EnableResilientMethods;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -25,5 +26,5 @@ public class Update {
     @Lob
     private String Description;
 
-    private LocalDateTime date;
+    private LocalDate date;
 }

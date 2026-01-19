@@ -13,7 +13,7 @@ import java.util.List;
 
 @RestController
 @AllArgsConstructor
-@RequestMapping("/bb/cources")
+@RequestMapping("/bb/courses")
 public class CourseController {
     private final CourseService courseService;
     private final EnrollmentService enrollmentService;
@@ -26,10 +26,16 @@ public class CourseController {
         return courseService.getCourseById(courseId);
     }
 
+    // add cource
+    @PostMapping("/register")
+    public Course addCourse(@RequestBody Course course){
+        return courseService.registerCourse(course);
+    }
+
     //enroll user in course
-    @PostMapping("/{courseId}/enroll")
+    @PostMapping("/{courseId}/enroll/{userId}")
     public Enrollment enrollCourse(@PathVariable Long courseId,
-                                   @RequestParam Long userId){
+                                   @PathVariable  Long userId){
         return enrollmentService.EnrollUserInCourse(userId,courseId);
     }
 
@@ -38,4 +44,13 @@ public class CourseController {
     public List<CourseReview> getCourseReview(@PathVariable Long courseId){
         return courseReviewService.getReviewsByCource(courseId);
     }
+
+//    // add cource review
+//    @PostMapping("/course")
+//    public CourseReview addCourseReview(@RequestBody Long courseId,
+//                                        @RequestBody Long userId,
+//                                        @RequestBody int rating,
+//                                        @RequestBody String comment){
+//        return courseReviewService.addCourseReview(userId, courseId, rating, comment);
+//    }
 }

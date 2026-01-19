@@ -1,5 +1,6 @@
 package com.App.BinaryBrains.Service;
 
+import com.App.BinaryBrains.Entity.Update;
 import com.App.BinaryBrains.Entity.User;
 import com.App.BinaryBrains.Repository.UserRepository;
 import lombok.AllArgsConstructor;
@@ -50,5 +51,6 @@ public class UserService {
     public boolean userExists(Long userId){
         return userRepository.existsById(userId);
     }
+
 
 }

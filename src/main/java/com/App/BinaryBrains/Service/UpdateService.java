@@ -24,4 +24,8 @@ public class UpdateService {
 
         return updates;
     }
+
+    public Update registerUpdate(Update update) {
+        return updateRepository.save(update);
+    }
 }

@@ -11,7 +11,10 @@ import java.util.List;
 @AllArgsConstructor
 public class CourseService {
     private final CourseRepository courseRepository;
-
+    // register course
+    public Course registerCourse(Course course){
+        return courseRepository.save(course);
+    }
 
     // get all cources
     public List<Course> getAllCourses(){

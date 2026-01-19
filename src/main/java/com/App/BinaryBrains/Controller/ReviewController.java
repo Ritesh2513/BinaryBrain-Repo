@@ -1,5 +1,7 @@
 package com.App.BinaryBrains.Controller;
 
+import com.App.BinaryBrains.Dto.CourseReviewReqDto;
+import com.App.BinaryBrains.Dto.FacultyReviewReqDto;
 import com.App.BinaryBrains.Entity.Course;
 import com.App.BinaryBrains.Entity.CourseReview;
 import com.App.BinaryBrains.Entity.FacultyReview;
@@ -16,20 +18,26 @@ public class ReviewController {
     private final CourseReviewService courseReviewService;
 
     // Add course Review
-    @PostMapping("/cource")
-    public CourseReview addCourseReview(@RequestParam Long courseId,
-                                        @RequestParam Long userId,
-                                        @RequestParam int rating,
-                                        @RequestParam String comment){
-        return courseReviewService.addCourseReview(courseId, userId, rating, comment);
+    @PostMapping("/course/{courseId}")
+    public CourseReview addCourseReview(@PathVariable Long courseId,
+                                        @RequestBody CourseReviewReqDto courseReviewReqDto){
+        return courseReviewService.addCourseReview(
+                courseReviewReqDto.getUserId(),
+                courseId,
+                courseReviewReqDto.getRating(),
+                courseReviewReqDto.getComment()
+        );
     }
 
     // add Faculty review
-
-    public FacultyReview addFacultyreview(@RequestParam Long userId,
-                                          @RequestParam Long facultyId,
-                                          @RequestParam int rating,
-                                          @RequestParam String comment){
-        return facultyReviewService.addFacultyReview(userId, facultyId, rating, comment);
+    @PostMapping("/faculty/{facultyId}")
+    public FacultyReview addFacultyreview(@PathVariable Long facultyId,
+                                          @RequestBody FacultyReviewReqDto facultyReviewReqDto){
+         return facultyReviewService.addFacultyReview(
+                 facultyReviewReqDto.getUserId(),
+                 facultyId,
+                 facultyReviewReqDto.getRating(),
+                 facultyReviewReqDto.getCommnet()
+         );
     }
 }

@@ -14,13 +14,13 @@ import lombok.Setter;
 public class CourseReview {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private long id;
+    private Long id;
     @ManyToOne
-    @JoinColumn(name = "user_id",nullable = false)
+    @JoinColumn(name = "user_id")
     private  User user;
 
     @ManyToOne
-    @JoinColumn(name = "cource_id",nullable = false)
+    @JoinColumn(name = "cource_id")
     private Course course;
 
     private int rating;

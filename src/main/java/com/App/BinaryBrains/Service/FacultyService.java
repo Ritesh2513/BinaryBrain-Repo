@@ -28,5 +28,9 @@ public class FacultyService {
         return facultyRepository.findById(id).isPresent();
     }
 
+    public Faculty registerFaculty(Faculty faculty) {
+        return facultyRepository.save(faculty);
+    }
+
     // new logic feo get faculty cources
 }

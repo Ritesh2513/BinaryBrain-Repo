@@ -24,4 +24,12 @@ private final UpdateService updateService;
     public List<Update> getLatestUpdate(){
         return updateService.getLatestUpdate();
     }
+
+    // register Updates
+    @PostMapping("/register")
+    public Update regiserUpdates(@RequestBody Update update){
+        return updateService.registerUpdate(update);
+    }
+
 }
+

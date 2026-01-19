@@ -6,10 +6,7 @@ import com.App.BinaryBrains.Service.FacultyReviewService;
 import com.App.BinaryBrains.Service.FacultyService;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -29,6 +26,11 @@ public class FacultyController {
     @GetMapping
     public List<Faculty> getAllFaculty(){
         return facultyService.getAllFaculty();
+    }
+    // register faculty
+    @PostMapping("/register")
+    public Faculty registerFaculty(@RequestBody Faculty faculty){
+        return facultyService.registerFaculty(faculty);
     }
 
     //get faculty reviews
